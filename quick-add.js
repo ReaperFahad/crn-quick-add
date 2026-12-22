@@ -39,14 +39,14 @@ async function crnQuickAdd(options) {
       title: 'إضافة CRN السريعة',
       none: 'لا توجد أرقام CRN في هذا الزر. اصنع زرًا جديدًا من صفحة إضافة CRN السريعة.',
       start: 'جارٍ إضافة {n} من أرقام CRN…',
-      noBox: 'لم أجد خانة CRN. افتح «تسجيل المقررات» ثم تبويب «إدخال CRN» واضغط الزر مرة أخرى.',
+      noBox: 'لم أجد خانة CRN. افتح «التسجيل في المقررات» ثم تبويب «أدخل الأرقام المرجعية للمقررات» واضغط الزر مرة أخرى.',
       added: 'أُضيف {crn}',
       unsure: '{crn}: لم يظهر أنه أُضيف. تحقّق من الملخص.',
-      check: 'انتهت الإضافة. راجع الملخص ثم اضغط Submit بنفسك.',
-      nothing: 'لم تُضف أي مادة، لذلك لم يُضغط Submit.',
-      submitting: 'جارٍ الضغط على Submit…',
-      submitted: 'تم الضغط على Submit. اقرأ عمود الحالة في الملخص: الأخطاء تظهر هناك.',
-      noSubmit: 'لم أجد زر Submit. اضغطه بنفسك.',
+      check: 'انتهت الإضافة. راجع الملخص ثم اضغط «تنفيذ» بنفسك.',
+      nothing: 'لم تُضف أي مادة، لذلك لم يُضغط «تنفيذ».',
+      submitting: 'جارٍ الضغط على «تنفيذ»…',
+      submitted: 'تم الضغط على «تنفيذ». اقرأ عمود «الحالة» في الملخص: الأخطاء تظهر هناك.',
+      noSubmit: 'لم أجد زر «تنفيذ». اضغطه بنفسك.',
       close: 'إغلاق'
     }
   }[lang];
@@ -104,7 +104,7 @@ async function crnQuickAdd(options) {
   const usable = el => shown(el) && !el.disabled && el.getAttribute('aria-disabled') !== 'true';
   const text = el => String(el.value || el.textContent || '').trim();
   const label = el => [text(el), el.getAttribute('aria-label'), el.title, el.id, el.name].join(' ').toLowerCase();
-  const NEVER = /sign ?out|log ?out|الخروج|cancel|إلغاء|الغاء|drop|إسقاط|اسقاط|حذف|remove|delete|clear|مسح|plan|خطة|another|أخرى|اخرى/i;
+  const NEVER = /sign ?out|log ?out|الخروج|cancel|إلغاء|الغاء|drop|إسقاط|اسقاط|حذف|remove|delete|clear|مسح|plan|خطة|another|أخرى|اخرى|آخر/i;
   const buttons = root => Array.from(root.querySelectorAll('button, input[type="button"], input[type="submit"]'))
     .filter(b => usable(b) && !box.contains(b) && !NEVER.test(label(b)));
 

@@ -66,6 +66,7 @@
   [dir="rtl"] .btn { margin: 6px 0 0 6px; }
   .btn:hover, .lang:hover { border-color: var(--accent); }
   .toast { min-height: 22px; }
+  .shot img { display: block; width: 100%; height: auto; margin: 12px 0 6px; border: 1px solid var(--line); border-radius: 10px; }
   a { color: var(--accent); }
   footer { color: var(--soft); font-size: 13px; margin-top: 26px; text-align: center; }
 </style>
@@ -124,6 +125,8 @@
       <li data-t="day3"></li>
       <li data-t="day4"></li>
     </ol>
+    <a class="shot" href="docs/real-page-ar.png" target="_blank" rel="noopener"><img src="docs/real-page-ar.png" alt="" loading="lazy" width="1600" height="798"></a>
+    <p class="muted" data-t="shotCap"></p>
     <p class="muted" data-t="practice"></p>
   </section>
 
@@ -192,7 +195,8 @@
       day1: 'Log in a few minutes early.',
       day2: 'Open <b>Register for Classes</b>, choose the term, and go to the <b>Enter CRNs</b> tab.',
       day3: 'The moment registration opens, click <b>Add my CRNs</b> once.',
-      day4: 'A small box shows each CRN as it is added. Then read the <b>Status</b> column in the summary: closed sections and clashes show there.',
+      day4: 'A small box shows each CRN as it is added. Then the page shows <b>Saved successfully</b>; read the <b>Status</b> column in the summary: every course should say <b>Registered</b>, and closed sections and clashes show there.',
+      shotCap: 'A real registration page after one click (Arabic version, the student\u2019s courses hidden). <b>1</b> The Enter CRNs tab, where you click the bookmark. <b>2</b> Submit (تنفيذ), pressed for you. <b>3</b> Saved successfully. <b>4</b> Status: every course Registered (مسجل).',
       practice: 'Try it before the day with the Submit box unticked. It fills the summary only; leave the page without pressing Submit and nothing changes.',
       shareH: 'Send it to friends',
       shareP: 'Share the page, not a bookmark: everyone types their own CRNs. Taking the same sections as a friend? Send them a link with your CRNs already filled in.',
@@ -214,7 +218,7 @@
       brand: 'إضافة CRN السريعة',
       other: 'English',
       h1: 'سجّل موادك بضغطة واحدة',
-      lead: 'اكتب أرقام CRN مرة واحدة. عند فتح التسجيل، ضغطة واحدة على الإشارة المرجعية تضيفها كلها وتضغط Submit.',
+      lead: 'اكتب أرقام CRN مرة واحدة. عند فتح التسجيل، ضغطة واحدة على الإشارة المرجعية تضيفها كلها وتضغط «تنفيذ».',
       followText: 'مجاني ومن صنع طالب. متابعتك لـ <bdi>@ReaperFahad</bdi> على GitHub تدعمني.',
       followBtn: 'تابع',
       s1: 'اكتب أرقام CRN',
@@ -224,8 +228,8 @@
       odd: function (list) { return 'معظم أرقام CRN من 5 خانات. تحقّق من ' + list + '.'; },
       tooMany: 'سيُستخدم أول 15 رقمًا فقط.',
       fromLink: 'عُبّئت الأرقام من رابط أرسله أحدهم. تأكّد أنها شعبك.',
-      submitLabel: 'اضغط Submit عني بعد إضافتها',
-      submitHelp: 'أزل العلامة للتجربة: يصير اسم الزر <b>تجربة</b>، ويملأ الملخص فقط، ولا يُسجَّل شيء حتى تضغط Submit بنفسك.',
+      submitLabel: 'اضغط «تنفيذ» عني بعد إضافتها',
+      submitHelp: 'أزل العلامة للتجربة: يصير اسم الزر <b>تجربة</b>، ويملأ الملخص فقط، ولا يُسجَّل شيء حتى تضغط «تنفيذ» بنفسك.',
       s2: 'اسحب هذا الزر إلى شريط الإشارات المرجعية',
       bm: 'أضف موادي',
       bmPractice: 'تجربة',
@@ -243,10 +247,11 @@
       copyFail: 'حدّد الكود في الأسفل وانسخه.',
       s3: 'يوم التسجيل',
       day1: 'سجّل الدخول قبل الموعد بدقائق.',
-      day2: 'افتح <b>Register for Classes</b> (تسجيل المقررات)، اختر الفصل، ثم تبويب <b>Enter CRNs</b>.',
+      day2: 'افتح <b>التسجيل في المقررات</b>، اختر الفصل، ثم تبويب <b>أدخل الأرقام المرجعية للمقررات</b>.',
       day3: 'لحظة فتح التسجيل، اضغط <b>أضف موادي</b> مرة واحدة.',
-      day4: 'يظهر مربع صغير بكل رقم يُضاف. بعدها اقرأ عمود <b>Status</b> في الملخص: الشعب المغلقة والتعارضات تظهر هناك.',
-      practice: 'جرّبه قبل الموعد مع إزالة علامة Submit. يملأ الملخص فقط؛ اخرج من الصفحة دون الضغط على Submit ولن يتغيّر شيء.',
+      day4: 'يظهر مربع صغير بكل رقم يُضاف. بعدها تظهر رسالة <b>تم الحفظ بنجاح</b>، واقرأ عمود <b>الحالة</b> في الملخص: كل مادة يجب أن تكون <b>مسجل</b>، والشعب المغلقة والتعارضات تظهر هناك.',
+      shotCap: 'صفحة تسجيل حقيقية بعد ضغطة واحدة (مواد الطالب مخفية). <b>1</b> تبويب «أدخل الأرقام المرجعية للمقررات» حيث تضغط الإشارة. <b>2</b> زر «تنفيذ» يُضغط عنك. <b>3</b> رسالة «تم الحفظ بنجاح». <b>4</b> عمود «الحالة»: كل مادة «مسجل».',
+      practice: 'جرّبه قبل الموعد مع إزالة علامة «تنفيذ». يملأ الملخص فقط؛ اخرج من الصفحة دون الضغط على «تنفيذ» ولن يتغيّر شيء.',
       shareH: 'أرسله لأصدقائك',
       shareP: 'شارك الصفحة لا الإشارة المرجعية: كل شخص يكتب أرقامه. تأخذ نفس الشعب مع صديقك؟ أرسل له رابطًا فيه أرقامك جاهزة.',
       sharePage: 'انسخ رابط الصفحة',
@@ -260,7 +265,7 @@
       safe3: 'الكود كله مفتوح للقراءة: {link}. خذ الزر من هذه الصفحة فقط، ولا تلصق أبدًا كود تسجيل يرسله لك شخص لا تعرفه.',
       safe3Link: 'quick-add.js',
       safe4: 'يضغط نفس الأزرار التي تضغطها أنت، مرة واحدة لكل ضغطة. راجع أنظمة جامعتك بشأن أدوات التسجيل قبل استخدامه.',
-      safe5: 'مصمم لصفحات تسجيل Banner 9 (التي فيها تبويب Enter CRNs)، على الكمبيوتر. الجوال غير مدعوم.',
+      safe5: 'مصمم لصفحات تسجيل Banner 9 (التي فيها تبويب «أدخل الأرقام المرجعية للمقررات» أو Enter CRNs)، على الكمبيوتر. الجوال غير مدعوم.',
       foot: 'إضافة CRN السريعة \u00b7 مفتوح المصدر، رخصة MIT \u00b7 غير تابع لأي جامعة ولا لشركة Ellucian'
     }
   };

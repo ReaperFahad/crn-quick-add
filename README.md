@@ -47,7 +47,16 @@ If the registration page isn't open to you yet, skip this step.
 
    <img src="docs/status-en.png" width="350" alt="The status box: each CRN added, then Submit pressed">
 
-4. When it says *Submit pressed*, read the **Status** column in the summary. A closed section or a time clash shows there: pick another section and add it by hand.
+4. When it says *Submit pressed*, the page shows **Saved successfully** at the top. Read the **Status** column in the summary: every course should say **Registered**. A closed section or a time clash shows there: pick another section and add it by hand.
+
+Here is a real registration page after one click, in Arabic (the student's courses are hidden):
+
+<img src="docs/real-page-ar.png" width="800" alt="A real registration page after one click: the Enter CRNs tab, the Submit button, the Saved successfully message, and every course Registered">
+
+1. The **Enter CRNs** tab (أدخل الأرقام المرجعية للمقررات). Be on it when you click the bookmark.
+2. **Submit** (تنفيذ). The bookmark presses it for you.
+3. **Saved successfully** (تم الحفظ بنجاح).
+4. The **Status** column (الحالة): every course says **Registered** (مسجل).
 
 Click it once and let it finish. A second click while it is working is ignored.
 
@@ -74,7 +83,7 @@ Click it once and let it finish. A second click while it is working is ignored.
 
 **Does it work on a phone?** No, only on a computer.
 
-**Does it work at my university?** It is made for Banner 9 registration pages, the ones with an **Enter CRNs** tab. If yours is different, try a practice run first.
+**Does it work at my university?** It is made for Banner 9 registration pages, the ones with an **Enter CRNs** tab (in Arabic: أدخل الأرقام المرجعية للمقررات). If yours is different, try a practice run first.
 
 **Is it allowed?** It presses the same buttons you would, once per click, and never refreshes or retries on its own. Still, check your university's rules on registration tools before you use it.
 
@@ -104,7 +113,7 @@ https://reaperfahad.github.io/crn-quick-add/
 
 > مجاني ومن صنع طالب. **[متابعتك لي على GitHub](https://github.com/ReaperFahad) تدعمني.**
 
-ضغطة واحدة تضيف كل أرقام CRN في صفحة **Register for Classes** (تسجيل المقررات) في نظام Banner 9، وتضغط Submit عنك.
+ضغطة واحدة تضيف كل أرقام CRN في صفحة **التسجيل في المقررات** في نظام Banner 9، وتضغط **تنفيذ** عنك.
 
 ## [افتح إضافة CRN السريعة](https://reaperfahad.github.io/crn-quick-add/)
 
@@ -118,7 +127,7 @@ https://reaperfahad.github.io/crn-quick-add/
 
 1. افتح **[صفحة إضافة CRN السريعة](https://reaperfahad.github.io/crn-quick-add/)**.
 2. اكتب أرقام CRN في الخانة، وافصل بينها بمسافة أو فاصلة. يظهر كل رقم في فقاعة تحتها؛ تأكد أنها صحيحة.
-3. اترك خيار **اضغط Submit عني بعد إضافتها** مفعّلًا.
+3. اترك خيار **اضغط «تنفيذ» عني بعد إضافتها** مفعّلًا.
 4. اضغط على الزر الأزرق **أضف موادي** مع الاستمرار، ثم أفلته على **شريط الإشارات المرجعية** تحت شريط العنوان.
    - الشريط غير ظاهر؟ اضغط <span dir="ltr">`Ctrl` + `Shift` + `B`</span> (ماك: <span dir="ltr">`Cmd` + `Shift` + `B`</span>).
    - الضغط على الزر داخل تلك الصفحة لا يفعل شيئًا، يجب سحبه.
@@ -131,23 +140,32 @@ https://reaperfahad.github.io/crn-quick-add/
 
 افعلها مرة واحدة حتى لا تتفاجأ يوم التسجيل.
 
-1. في صفحة إضافة CRN السريعة، **أزل علامة** اضغط Submit. يصير اسم الزر **تجربة**: اسحبه أيضًا إلى شريط الإشارات.
-2. سجّل الدخول إلى نظام التسجيل في جامعتك، وافتح **Register for Classes**، واختر الفصل، ثم تبويب **Enter CRNs**.
+1. في صفحة إضافة CRN السريعة، **أزل علامة** اضغط «تنفيذ». يصير اسم الزر **تجربة**: اسحبه أيضًا إلى شريط الإشارات.
+2. سجّل الدخول إلى نظام التسجيل في جامعتك، وافتح **التسجيل في المقررات**، واختر الفصل، ثم تبويب **أدخل الأرقام المرجعية للمقررات**.
 3. اضغط **تجربة** في شريط الإشارات. تظهر أرقامك في الملخص واحدًا تلو الآخر، ومربع صغير في الزاوية يعرض كل رقم.
-4. لم يُسجَّل شيء لأن Submit لم يُضغط. اضغط **Remove** على الصفوف، أو أغلق الصفحة فقط.
+4. لم يُسجَّل شيء لأن «تنفيذ» لم يُضغط. أزل الصفوف من الملخص، أو أغلق الصفحة فقط.
 5. احذف **تجربة** من شريط الإشارات (زر الفأرة الأيمن ثم حذف) حتى يبقى الزر الحقيقي وحده.
 
 إن لم تكن صفحة التسجيل مفتوحة لك بعد، تخطَّ هذه الخطوة.
 
 ### الخطوة 3: يوم التسجيل
 
-1. سجّل الدخول **قبل الموعد بدقائق**. افتح **Register for Classes**، واختر الفصل، ثم تبويب **Enter CRNs**.
+1. سجّل الدخول **قبل الموعد بدقائق**. افتح **التسجيل في المقررات**، واختر الفصل، ثم تبويب **أدخل الأرقام المرجعية للمقررات**.
 2. لحظة فتح التسجيل، اضغط **أضف موادي** في شريط الإشارات، **مرة واحدة**.
 3. راقب المربع في الزاوية:
 
-   <img src="docs/status-ar.png" width="350" alt="مربع الحالة: كل رقم أُضيف ثم الضغط على Submit">
+   <img src="docs/status-ar.png" width="350" alt="مربع الحالة: كل رقم أُضيف ثم الضغط على تنفيذ">
 
-4. عندما يظهر *تم الضغط على Submit*، اقرأ عمود **Status** في الملخص. الشعبة المغلقة أو تعارض الوقت يظهر هناك: اختر شعبة أخرى وأضفها بنفسك.
+4. عندما يظهر *تم الضغط على «تنفيذ»*، تظهر في أعلى الصفحة رسالة **تم الحفظ بنجاح**. اقرأ عمود **الحالة** في الملخص: كل مادة يجب أن تكون **مسجل**. الشعبة المغلقة أو تعارض الوقت يظهر هناك: اختر شعبة أخرى وأضفها بنفسك.
+
+هكذا تبدو صفحة التسجيل الحقيقية بعد ضغطة واحدة (مواد الطالب مخفية):
+
+<img src="docs/real-page-ar.png" width="800" alt="صفحة تسجيل حقيقية بعد ضغطة واحدة: تبويب أدخل الأرقام المرجعية، زر تنفيذ، رسالة تم الحفظ بنجاح، وكل مادة مسجل">
+
+1. تبويب **أدخل الأرقام المرجعية للمقررات**: كن فيه عندما تضغط الإشارة.
+2. زر **تنفيذ**: الإشارة تضغطه عنك.
+3. رسالة **تم الحفظ بنجاح**.
+4. عمود **الحالة**: كل مادة **مسجل**.
 
 اضغطه مرة واحدة واتركه ينتهي. الضغطة الثانية أثناء عمله تُتجاهل.
 
@@ -159,9 +177,9 @@ https://reaperfahad.github.io/crn-quick-add/
 | --- | --- | --- |
 | أُضيف 20145 | دخل الرقم في الملخص. | لا شيء. |
 | 20145: لم يظهر أنه أُضيف | الصفحة لم تقبله: رقم خاطئ، أو مادة مسجّلة عندك، أو الصفحة بطيئة. | اقرأ رسالة الخطأ في الصفحة، وتحقّق من الرقم، وأضفه بنفسك. |
-| لم أجد خانة CRN | لست في تبويب **Enter CRNs**، أو الصفحة لم تكتمل. | افتح التبويب، انتظر ثانية، واضغط مرة أخرى. |
-| لم تُضف أي مادة، لذلك لم يُضغط Submit | لم يدخل أي رقم. | راجع أرقامك في صفحة إضافة CRN السريعة. |
-| لم أجد زر Submit | الصفحة مختلفة عن المتوقع. | اضغط Submit بنفسك. |
+| لم أجد خانة CRN | لست في تبويب **أدخل الأرقام المرجعية للمقررات**، أو الصفحة لم تكتمل. | افتح التبويب، انتظر ثانية، واضغط مرة أخرى. |
+| لم تُضف أي مادة، لذلك لم يُضغط «تنفيذ» | لم يدخل أي رقم. | راجع أرقامك في صفحة إضافة CRN السريعة. |
+| لم أجد زر «تنفيذ» | الصفحة مختلفة عن المتوقع. | اضغط «تنفيذ» بنفسك. |
 | *(لا يظهر أي مربع)* | الإشارة لم تعمل، أو ضغطتها في صفحة أخرى. | تأكد أنك في صفحة التسجيل، أو استخدم طريقة اللصق في الأسفل. |
 
 ## أسئلة
@@ -174,7 +192,7 @@ https://reaperfahad.github.io/crn-quick-add/
 
 **هل يعمل على الجوال؟** لا، على الكمبيوتر فقط.
 
-**هل يعمل في جامعتي؟** مصمم لصفحات تسجيل Banner 9، التي فيها تبويب **Enter CRNs**. إن كانت صفحتك مختلفة، جرّبه أولًا.
+**هل يعمل في جامعتي؟** مصمم لصفحات تسجيل Banner 9، التي فيها تبويب **أدخل الأرقام المرجعية للمقررات** (أو Enter CRNs بالإنجليزية). إن كانت صفحتك مختلفة، جرّبه أولًا.
 
 **هل هو مسموح؟** يضغط نفس الأزرار التي تضغطها أنت، مرة واحدة لكل ضغطة، ولا يحدّث الصفحة أو يعيد المحاولة وحده. ومع ذلك راجع أنظمة جامعتك بشأن أدوات التسجيل قبل استخدامه.
 
@@ -183,7 +201,7 @@ https://reaperfahad.github.io/crn-quick-add/
 - الزر يعمل داخل متصفحك فقط، في الصفحة التي تضغطه فيها. لا يرسل شيئًا لأي جهة ولا يجمع أي بيانات.
 - أرقامك محفوظة على جهازك فقط. الصفحة تحسب الزيارات وعدد الأزرار المصنوعة (بلا كوكيز ودون أرقامك أبدًا)، لأعرف كم شخصًا استفاد منها.
 - كل الكود الذي يعمل موجود في [quick-add.js](quick-add.js)، أقل من 200 سطر. اقرأه أو اطلب من شخص تثق به أن يقرأه.
-- لا يضغط أبدًا تسجيل الخروج أو Remove أو Drop أو Cancel، ولا يضغط Submit إذا لم يُضف شيء.
+- لا يضغط أبدًا تسجيل الخروج أو الحذف أو الإسقاط أو الإلغاء، ولا يضغط «تنفيذ» إذا لم يُضف شيء.
 - **خذ الزر من [الصفحة](https://reaperfahad.github.io/crn-quick-add/) فقط.** لا تلصق أبدًا كود تسجيل يرسله لك شخص لا تعرفه: النسخ المزيّفة قد تسرق بيانات دخولك.
 
 ## شاركه
