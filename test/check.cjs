@@ -70,7 +70,7 @@ async function runOnMock(browser, href) {
     expect('no page errors', r1.errors.length === 0, r1.errors);
 
     const b = await makeBookmark(browser, '20145 11111 21507', false, 'ar');
-    expect('practice bookmark has its own name', b.name === '\u26a1 تجربة' && a.name === '\u26a1 Add my CRNs', [a.name, b.name]);
+    expect('practice bookmark has its own name', b.name === 'تجربة' && a.name === 'Add my CRNs', [a.name, b.name]);
     expect('Submit box is ticked again on the next visit', b.tickedAfterReload === true, b.tickedAfterReload);
     const r2 = await runOnMock(browser, b.href);
     expect('practice run: no Submit', !r2.log.some(l => l.startsWith('submit')), r2.log);
