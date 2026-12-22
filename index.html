@@ -28,7 +28,13 @@
   .lang { border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 999px;
           padding: 6px 14px; font: inherit; font-size: 14px; cursor: pointer; }
   h1 { font-size: 30px; line-height: 1.25; margin: 6px 0 8px; }
-  .lead { color: var(--soft); margin: 0 0 22px; font-size: 17px; }
+  .lead { color: var(--soft); margin: 0 0 16px; font-size: 17px; }
+  .follow { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+            margin: 0 0 8px; padding: 12px 16px; border: 1px solid var(--line); border-radius: 14px;
+            background: var(--card); color: var(--ink); text-decoration: none; }
+  .follow:hover { border-color: var(--accent); }
+  .follow b { background: #1f2328; color: #ffffff; border-radius: 999px; padding: 6px 16px; white-space: nowrap; font-size: 15px; }
+  @media (prefers-color-scheme: dark) { .follow b { background: #f0f3f6; color: #1f2328; } }
   .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; margin: 14px 0; }
   .card h2 { font-size: 19px; margin: 0 0 10px; display: flex; align-items: center; gap: 10px; }
   .num { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%;
@@ -73,6 +79,11 @@
 
   <h1 data-t="h1"></h1>
   <p class="lead" data-t="lead"></p>
+
+  <a class="follow" id="follow" href="https://github.com/ReaperFahad" target="_blank" rel="noopener">
+    <span data-t="followText"></span>
+    <b data-t="followBtn"></b>
+  </a>
 
   <section class="card">
     <h2><span class="num">1</span><span data-t="s1"></span></h2>
@@ -151,6 +162,8 @@
       other: 'العربية',
       h1: 'Register in one click',
       lead: 'Type your CRNs once. When registration opens, one click on your bookmark adds them all and presses Submit.',
+      followText: 'Free, made by a student. Following <bdi>@ReaperFahad</bdi> on GitHub supports me.',
+      followBtn: '\u2b50 Follow',
       s1: 'Type your CRNs',
       crnsHelp: 'Spaces, commas or new lines between them. Up to 15.',
       found: function (n) { return n === 1 ? '1 CRN:' : n + ' CRNs:'; },
@@ -189,8 +202,8 @@
       sharedList: 'Link with your CRNs copied.',
       needCrns: 'Type CRNs first.',
       safeH: 'Is it safe?',
-      safe1: 'It runs only in your browser, on the page you click it on. It sends nothing anywhere and collects nothing.',
-      safe2: 'Your CRNs are saved on this device only, so you don\u2019t type them twice.',
+      safe1: 'The button runs only in your browser, on the page you click it on. It sends nothing anywhere and collects nothing.',
+      safe2: 'Your CRNs are saved on this device only, so you don\u2019t type them twice. This page counts visits and buttons made, with no cookies and never your CRNs, so I can see how many people it helps.',
       safe3: 'The whole code is open to read: {link}. Get the button from this page only, and never paste registration code a stranger sends you.',
       safe3Link: 'quick-add.js',
       safe4: 'It clicks the same buttons you would, once per click. Check your university\u2019s rules on registration tools before you use it.',
@@ -202,6 +215,8 @@
       other: 'English',
       h1: 'سجّل موادك بضغطة واحدة',
       lead: 'اكتب أرقام CRN مرة واحدة. عند فتح التسجيل، ضغطة واحدة على الإشارة المرجعية تضيفها كلها وتضغط Submit.',
+      followText: 'مجاني ومن صنع طالب. متابعتك لـ <bdi>@ReaperFahad</bdi> على GitHub تدعمني.',
+      followBtn: '\u2b50 تابع',
       s1: 'اكتب أرقام CRN',
       crnsHelp: 'افصل بينها بمسافة أو فاصلة أو سطر جديد. حتى 15 رقمًا.',
       found: function (n) { return n === 1 ? 'رقم واحد:' : (n === 2 ? 'رقمان:' : n + ' أرقام:'); },
@@ -240,8 +255,8 @@
       sharedList: 'نُسخ الرابط مع أرقامك.',
       needCrns: 'اكتب الأرقام أولًا.',
       safeH: 'هل هو آمن؟',
-      safe1: 'يعمل داخل متصفحك فقط، في الصفحة التي تضغطه فيها. لا يرسل شيئًا لأي جهة ولا يجمع أي بيانات.',
-      safe2: 'أرقامك محفوظة على هذا الجهاز فقط حتى لا تكتبها مرتين.',
+      safe1: 'الزر يعمل داخل متصفحك فقط، في الصفحة التي تضغطه فيها. لا يرسل شيئًا لأي جهة ولا يجمع أي بيانات.',
+      safe2: 'أرقامك محفوظة على هذا الجهاز فقط حتى لا تكتبها مرتين. هذه الصفحة تحسب الزيارات وعدد الأزرار المصنوعة، بلا كوكيز ودون أرقامك أبدًا، لأعرف كم شخصًا استفاد منها.',
       safe3: 'الكود كله مفتوح للقراءة: {link}. خذ الزر من هذه الصفحة فقط، ولا تلصق أبدًا كود تسجيل يرسله لك شخص لا تعرفه.',
       safe3Link: 'quick-add.js',
       safe4: 'يضغط نفس الأزرار التي تضغطها أنت، مرة واحدة لكل ضغطة. راجع أنظمة جامعتك بشأن أدوات التسجيل قبل استخدامه.',
@@ -267,6 +282,26 @@
     history.replaceState(null, '', location.pathname + location.search);
   } else if (saved.crns) {
     crnsBox.value = saved.crns.join(' ');
+  }
+
+  /* Visit counter (goatcounter.com): no cookies, and never the CRNs. It only
+     runs on the published site, so local copies and tests are not counted. */
+  var COUNTER = 'crnquickadd';
+  var counting = /\.github\.io$/i.test(location.hostname);
+  if (counting) {
+    var gc = document.createElement('script');
+    gc.async = true;
+    gc.src = 'https://gc.zgo.at/count.js';
+    gc.setAttribute('data-goatcounter', 'https://' + COUNTER + '.goatcounter.com/count');
+    document.body.appendChild(gc);
+  }
+  var tracked = {};
+  function track(name, once) {
+    if (!counting || (once && tracked[name])) { return; }
+    tracked[name] = true;
+    if (window.goatcounter && window.goatcounter.count) {
+      window.goatcounter.count({ path: name, title: name, event: true });
+    }
   }
 
   function parse() {
@@ -374,23 +409,28 @@
   crnsBox.addEventListener('input', update);
   submitBox.addEventListener('change', update);
   $('lang').addEventListener('click', function () { lang = lang === 'ar' ? 'en' : 'ar'; paint(); });
+  bm.addEventListener('dragstart', function () { track(submitBox.checked ? 'made-button' : 'made-practice-button', true); });
+  $('follow').addEventListener('click', function () { track('follow-click', true); });
   bm.addEventListener('click', function (e) {
     e.preventDefault();
     $('dragHint').textContent = bm.getAttribute('aria-disabled') ? t.needCrns : t.dragNotClick;
   });
   $('copyCode').addEventListener('click', function () {
     var code = $('code').value;
-    if (!code) { $('code').value = ''; $('dragHint').textContent = t.needCrns; return; }
+    if (!code) { $('dragHint').textContent = t.needCrns; return; }
+    track('copied-code', true);
     copy(code, function () { $('copyCode').textContent = t.copied; setTimeout(function () { $('copyCode').textContent = t.copyCode; }, 1800); },
       function () { $('code').select(); $('copyCode').textContent = t.copyFail; });
   });
   $('sharePage').addEventListener('click', function () {
+    track('shared-page', true);
     copy(pageUrl(), function () { $('shareToast').textContent = t.sharedPage; }, function () { $('shareToast').textContent = pageUrl(); });
   });
   $('shareList').addEventListener('click', function () {
     var list = parse().list;
     if (!list.length) { $('shareToast').textContent = t.needCrns; return; }
     var url = pageUrl() + '#crns=' + list.join(',');
+    track('shared-list', true);
     copy(url, function () { $('shareToast').textContent = t.sharedList; }, function () { $('shareToast').textContent = url; });
   });
 

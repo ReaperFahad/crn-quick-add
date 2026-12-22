@@ -2,6 +2,8 @@
 
 **[العربية ↓](#ar)**
 
+> ⭐ Free, made by a student. **[Following me on GitHub](https://github.com/ReaperFahad) supports me.**
+
 One click adds all your CRNs on a Banner 9 **Register for Classes** page, and presses Submit for you.
 
 ## 👉 [Open CRN Quick Add](https://reaperfahad.github.io/crn-quick-add/)
@@ -78,8 +80,8 @@ Click it once and let it finish. A second click while it is working is ignored.
 
 ## Is it safe?
 
-- It runs only in your browser, on the page you click it on. It sends nothing anywhere and collects nothing.
-- Your CRNs are saved on your own device only.
+- The button runs only in your browser, on the page you click it on. It sends nothing anywhere and collects nothing.
+- Your CRNs are saved on your own device only. The page counts visits and buttons made (no cookies, never your CRNs), so I can see how many people it helps.
 - All the code that runs is in [quick-add.js](quick-add.js), under 200 lines. Read it, or ask someone you trust to.
 - It never presses Sign out, Remove, Drop or Cancel, and it doesn't press Submit if nothing was added.
 - **Get the button from [the page](https://reaperfahad.github.io/crn-quick-add/) only.** Never paste registration code that a stranger sends you: fake copies could steal your login.
@@ -99,6 +101,8 @@ https://reaperfahad.github.io/crn-quick-add/
 <div dir="rtl">
 
 # إضافة CRN السريعة
+
+> ⭐ مجاني ومن صنع طالب. **[متابعتك لي على GitHub](https://github.com/ReaperFahad) تدعمني.**
 
 ضغطة واحدة تضيف كل أرقام CRN في صفحة **Register for Classes** (تسجيل المقررات) في نظام Banner 9، وتضغط Submit عنك.
 
@@ -176,8 +180,8 @@ https://reaperfahad.github.io/crn-quick-add/
 
 ## هل هو آمن؟
 
-- يعمل داخل متصفحك فقط، في الصفحة التي تضغطه فيها. لا يرسل شيئًا لأي جهة ولا يجمع أي بيانات.
-- أرقامك محفوظة على جهازك فقط.
+- الزر يعمل داخل متصفحك فقط، في الصفحة التي تضغطه فيها. لا يرسل شيئًا لأي جهة ولا يجمع أي بيانات.
+- أرقامك محفوظة على جهازك فقط. الصفحة تحسب الزيارات وعدد الأزرار المصنوعة (بلا كوكيز ودون أرقامك أبدًا)، لأعرف كم شخصًا استفاد منها.
 - كل الكود الذي يعمل موجود في [quick-add.js](quick-add.js)، أقل من 200 سطر. اقرأه أو اطلب من شخص تثق به أن يقرأه.
 - لا يضغط أبدًا تسجيل الخروج أو Remove أو Drop أو Cancel، ولا يضغط Submit إذا لم يُضف شيء.
 - **خذ الزر من [الصفحة](https://reaperfahad.github.io/crn-quick-add/) فقط.** لا تلصق أبدًا كود تسجيل يرسله لك شخص لا تعرفه: النسخ المزيّفة قد تسرق بيانات دخولك.
