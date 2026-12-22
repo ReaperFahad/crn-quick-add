@@ -1,0 +1,13 @@
+{
+  "name": "crn-quick-add",
+  "version": "1.0.0",
+  "private": true,
+  "description": "One click adds all your CRNs on a Banner 9 registration page.",
+  "license": "MIT",
+  "scripts": {
+    "test": "node test/check.cjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.65.1"
+  }
+}

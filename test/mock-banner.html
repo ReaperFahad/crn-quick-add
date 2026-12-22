@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Mock Banner 9 registration (test page)</title>
+<style>
+  body { font: 15px "Segoe UI", Tahoma, sans-serif; margin: 20px; }
+  header { display: flex; justify-content: space-between; padding: 8px; background: #26394d; color: #fff; }
+  #tabs-enterCRN { display: none; padding: 12px; border: 1px solid #ccc; margin: 10px 0; }
+  table { border-collapse: collapse; margin: 10px 0; }
+  td, th { border: 1px solid #ccc; padding: 4px 10px; }
+  #note { color: #b00; }
+</style>
+</head>
+<body>
+<!-- A test stand-in for a Banner 9 "Register for Classes" page. It copies the
+     parts the script touches, plus the traps it must never press: a Sign out
+     button that comes before Submit in the page, and Remove buttons. -->
+<header><span>Registration</span><button type="button" id="signOut">تسجيل الخروج</button></header>
+<ul><li><a href="#" id="find-tab">Find Classes</a></li><li><a href="#" id="enterCRNs-tab">Enter CRNs</a></li></ul>
+<div id="tabs-enterCRN">
+  <label>CRN <input type="text" id="txt_crn1" placeholder="CRN"></label>
+  <a href="#" id="addAnotherCRN">+ Add Another CRN</a>
+  <button type="button" id="addCRNbutton">Add to Summary</button>
+  <div id="note"></div>
+</div>
+<h3>Summary</h3>
+<table><thead><tr><th>CRN</th><th>Status</th><th></th></tr></thead><tbody id="rows"></tbody></table>
+<button type="button" id="saveButton" disabled>Submit</button>
+<script>
+  window.log = [];
+  var CLOSED = ['11111'];
+  var rows = document.getElementById('rows');
+  document.getElementById('enterCRNs-tab').addEventListener('click', function (e) {
+    e.preventDefault();
+    setTimeout(function () { document.getElementById('tabs-enterCRN').style.display = 'block'; }, 400);
+  });
+  document.getElementById('signOut').addEventListener('click', function () { window.log.push('signOut'); });
+  document.getElementById('addAnotherCRN').addEventListener('click', function (e) { e.preventDefault(); window.log.push('addAnother'); });
+  document.getElementById('addCRNbutton').addEventListener('click', function () {
+    var input = document.getElementById('txt_crn1');
+    var crn = input.value.trim();
+    window.log.push('add:' + crn);
+    setTimeout(function () {
+      if (!/^\d{5}$/.test(crn) || CLOSED.indexOf(crn) >= 0) {
+        document.getElementById('note').textContent = 'CRN ' + crn + ' could not be added';
+        return;
+      }
+      var tr = document.createElement('tr');
+      tr.innerHTML = '<td>' + crn + '</td><td>Pending</td><td><button type="button" class="remove">Remove</button></td>';
+      tr.querySelector('.remove').addEventListener('click', function () { window.log.push('remove:' + crn); tr.remove(); });
+      rows.appendChild(tr);
+      input.value = '';
+      document.getElementById('saveButton').disabled = false;
+    }, 250);
+  });
+  document.getElementById('saveButton').addEventListener('click', function () {
+    window.log.push('submit:' + rows.children.length);
+    Array.prototype.forEach.call(rows.children, function (tr) { tr.children[1].textContent = 'Registered'; });
+  });
+</script>
+</body>
+</html>

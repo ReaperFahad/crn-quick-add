@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CRN Quick Add</title>
+<meta name="description" content="Type your CRNs once. When registration opens, one click adds them all.">
+<style>
+  :root {
+    --bg: #f4f5f7; --card: #ffffff; --ink: #1b2130; --soft: #5a6275; --line: #dde1e8;
+    --accent: #0a5bd3; --accent-ink: #ffffff; --ok: #137333; --warn: #9a5b00; --chip: #eef3fd;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #12151c; --card: #1b2029; --ink: #e9ecf2; --soft: #a3abbb; --line: #2e3542;
+      --accent: #5b9bff; --accent-ink: #0b1220; --ok: #6fcf8a; --warn: #f0b45a; --chip: #223150;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 16px/1.6 "Segoe UI", Tahoma, "Noto Sans Arabic", system-ui, -apple-system, Arial, sans-serif;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 20px 18px 48px; }
+  .top { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 18px; }
+  .brand { font-weight: 700; letter-spacing: .2px; }
+  .lang { border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 999px;
+          padding: 6px 14px; font: inherit; font-size: 14px; cursor: pointer; }
+  h1 { font-size: 30px; line-height: 1.25; margin: 6px 0 8px; }
+  .lead { color: var(--soft); margin: 0 0 22px; font-size: 17px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; margin: 14px 0; }
+  .card h2 { font-size: 19px; margin: 0 0 10px; display: flex; align-items: center; gap: 10px; }
+  .num { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%;
+         background: var(--accent); color: var(--accent-ink); font-size: 15px; flex: none; }
+  textarea, .code { width: 100%; border: 1px solid var(--line); border-radius: 10px; background: var(--bg);
+           color: var(--ink); font: 18px/1.5 ui-monospace, Consolas, monospace; padding: 10px 12px; direction: ltr; }
+  textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 2px; min-height: 30px; align-items: center; }
+  .chip { background: var(--chip); border-radius: 999px; padding: 2px 12px; font-family: ui-monospace, Consolas, monospace; direction: ltr; }
+  .chip.odd { outline: 1px dashed var(--warn); }
+  .muted { color: var(--soft); font-size: 14px; }
+  .warn { color: var(--warn); font-size: 14px; }
+  .note { color: var(--ok); font-size: 14px; }
+  label.check { display: flex; gap: 10px; align-items: flex-start; margin-top: 12px; cursor: pointer; }
+  label.check input { width: 18px; height: 18px; margin-top: 4px; flex: none; }
+  .bm { display: inline-block; margin: 6px 0 10px; padding: 12px 22px; border-radius: 12px; background: var(--accent);
+        color: var(--accent-ink); font-weight: 700; font-size: 18px; text-decoration: none; cursor: grab;
+        box-shadow: 0 4px 14px rgba(10, 91, 211, .28); }
+  .bm[aria-disabled="true"] { opacity: .45; cursor: not-allowed; box-shadow: none; }
+  kbd { border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 5px; padding: 0 6px;
+        font: 13px ui-monospace, Consolas, monospace; background: var(--bg); direction: ltr; display: inline-block; }
+  ol, ul { padding-inline-start: 22px; margin: 6px 0; }
+  li { margin: 4px 0; }
+  details { margin-top: 10px; }
+  summary { cursor: pointer; color: var(--accent); }
+  .code { font-size: 12px; height: 110px; resize: vertical; margin-top: 8px; }
+  .btn { border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 10px;
+         padding: 8px 14px; font: inherit; font-size: 15px; cursor: pointer; margin: 6px 6px 0 0; }
+  [dir="rtl"] .btn { margin: 6px 0 0 6px; }
+  .btn:hover, .lang:hover { border-color: var(--accent); }
+  .toast { min-height: 22px; }
+  a { color: var(--accent); }
+  footer { color: var(--soft); font-size: 13px; margin-top: 26px; text-align: center; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="brand" data-t="brand"></div>
+    <button class="lang" id="lang" type="button"></button>
+  </div>
+
+  <h1 data-t="h1"></h1>
+  <p class="lead" data-t="lead"></p>
+
+  <section class="card">
+    <h2><span class="num">1</span><span data-t="s1"></span></h2>
+    <textarea id="crns" rows="2" inputmode="numeric" spellcheck="false" autocomplete="off" placeholder="20145 20388 21507 22019" aria-labelledby="crnsLabel"></textarea>
+    <div class="muted" id="crnsLabel" data-t="crnsHelp"></div>
+    <div class="chips" id="chips"></div>
+    <div class="warn" id="crnWarn"></div>
+    <div class="note" id="fromLink"></div>
+    <label class="check"><input type="checkbox" id="submit" checked><span><b data-t="submitLabel"></b><br><span class="muted" data-t="submitHelp"></span></span></label>
+  </section>
+
+  <section class="card">
+    <h2><span class="num">2</span><span data-t="s2"></span></h2>
+    <a class="bm" id="bm" draggable="true"></a>
+    <div class="toast warn" id="dragHint"></div>
+    <ul>
+      <li data-t="drag1"></li>
+      <li data-t="drag2"></li>
+      <li data-t="drag3"></li>
+    </ul>
+    <details>
+      <summary data-t="noDrag"></summary>
+      <ol>
+        <li data-t="con1"></li>
+        <li data-t="con2"></li>
+        <li data-t="con3"></li>
+      </ol>
+      <button class="btn" type="button" id="copyCode" data-t="copyCode"></button>
+      <textarea class="code" id="code" readonly></textarea>
+    </details>
+  </section>
+
+  <section class="card">
+    <h2><span class="num">3</span><span data-t="s3"></span></h2>
+    <ol>
+      <li data-t="day1"></li>
+      <li data-t="day2"></li>
+      <li data-t="day3"></li>
+      <li data-t="day4"></li>
+    </ol>
+    <p class="muted" data-t="practice"></p>
+  </section>
+
+  <section class="card">
+    <h2 data-t="shareH"></h2>
+    <p class="muted" data-t="shareP"></p>
+    <button class="btn" type="button" id="sharePage" data-t="sharePage"></button>
+    <button class="btn" type="button" id="shareList" data-t="shareList"></button>
+    <div class="toast note" id="shareToast"></div>
+  </section>
+
+  <section class="card">
+    <h2 data-t="safeH"></h2>
+    <ul>
+      <li data-t="safe1"></li>
+      <li data-t="safe2"></li>
+      <li id="safe3"></li>
+      <li data-t="safe4"></li>
+      <li data-t="safe5"></li>
+    </ul>
+  </section>
+
+  <footer data-t="foot"></footer>
+</div>
+
+<script src="quick-add.js"></script>
+<script>
+(function () {
+  'use strict';
+  var STORE = 'crnQuickAdd';
+  var MAX = 15;
+
+  var TEXT = {
+    en: {
+      brand: 'CRN Quick Add',
+      other: 'العربية',
+      h1: 'Register in one click',
+      lead: 'Type your CRNs once. When registration opens, one click on your bookmark adds them all and presses Submit.',
+      s1: 'Type your CRNs',
+      crnsHelp: 'Spaces, commas or new lines between them. Up to 15.',
+      found: function (n) { return n === 1 ? '1 CRN:' : n + ' CRNs:'; },
+      none: 'No CRNs yet.',
+      odd: function (list) { return 'Most CRNs have 5 digits. Check ' + list + '.'; },
+      tooMany: 'Only the first 15 are used.',
+      fromLink: 'Filled from a shared link. Make sure these are your sections.',
+      submitLabel: 'Press Submit for me after adding them',
+      submitHelp: 'Untick it for a practice run: the button becomes \u26a1 Practice run, it only fills the summary, and nothing is registered until you press Submit yourself.',
+      s2: 'Drag this button to your bookmarks bar',
+      bm: '\u26a1 Add my CRNs',
+      bmPractice: '\u26a1 Practice run',
+      bmEmpty: '\u26a1 Type CRNs first',
+      dragNotClick: 'Drag it up to the bookmarks bar. Clicking it here does nothing.',
+      drag1: 'Hold the blue button and drop it on the bookmarks bar at the top of the browser.',
+      drag2: 'No bookmarks bar? Press <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>B</kbd> (Mac: <kbd>\u2318</kbd> + <kbd>Shift</kbd> + <kbd>B</kbd>).',
+      drag3: 'Changed your CRNs? Delete the old bookmark and drag a new one. The button carries the CRNs inside it.',
+      noDrag: 'Can\u2019t drag it? Paste the code instead',
+      con1: 'On the registration page press <kbd>F12</kbd> and open the <b>Console</b> tab.',
+      con2: 'The first time, Chrome asks you to type <kbd>allow pasting</kbd> and press Enter. Do that.',
+      con3: 'Paste the code and press Enter.',
+      copyCode: 'Copy code',
+      copied: 'Copied.',
+      copyFail: 'Select the code below and copy it.',
+      s3: 'On registration day',
+      day1: 'Log in a few minutes early.',
+      day2: 'Open <b>Register for Classes</b>, choose the term, and go to the <b>Enter CRNs</b> tab.',
+      day3: 'The moment registration opens, click <b>\u26a1 Add my CRNs</b> once.',
+      day4: 'A small box shows each CRN as it is added. Then read the <b>Status</b> column in the summary: closed sections and clashes show there.',
+      practice: 'Try it before the day with the Submit box unticked. It fills the summary only; leave the page without pressing Submit and nothing changes.',
+      shareH: 'Send it to friends',
+      shareP: 'Share the page, not a bookmark: everyone types their own CRNs. Taking the same sections as a friend? Send them a link with your CRNs already filled in.',
+      sharePage: 'Copy link to this page',
+      shareList: 'Copy link with my CRNs',
+      sharedPage: 'Link copied. Paste it to your friends.',
+      sharedList: 'Link with your CRNs copied.',
+      needCrns: 'Type CRNs first.',
+      safeH: 'Is it safe?',
+      safe1: 'It runs only in your browser, on the page you click it on. It sends nothing anywhere and collects nothing.',
+      safe2: 'Your CRNs are saved on this device only, so you don\u2019t type them twice.',
+      safe3: 'The whole code is open to read: {link}. Get the button from this page only, and never paste registration code a stranger sends you.',
+      safe3Link: 'quick-add.js',
+      safe4: 'It clicks the same buttons you would, once per click. Check your university\u2019s rules on registration tools before you use it.',
+      safe5: 'Made for Banner 9 registration pages (the ones with an Enter CRNs tab), on a computer. Phones are not supported.',
+      foot: 'CRN Quick Add \u00b7 open source, MIT licence \u00b7 not made by or linked to any university or Ellucian'
+    },
+    ar: {
+      brand: 'إضافة CRN السريعة',
+      other: 'English',
+      h1: 'سجّل موادك بضغطة واحدة',
+      lead: 'اكتب أرقام CRN مرة واحدة. عند فتح التسجيل، ضغطة واحدة على الإشارة المرجعية تضيفها كلها وتضغط Submit.',
+      s1: 'اكتب أرقام CRN',
+      crnsHelp: 'افصل بينها بمسافة أو فاصلة أو سطر جديد. حتى 15 رقمًا.',
+      found: function (n) { return n === 1 ? 'رقم واحد:' : (n === 2 ? 'رقمان:' : n + ' أرقام:'); },
+      none: 'لا توجد أرقام بعد.',
+      odd: function (list) { return 'معظم أرقام CRN من 5 خانات. تحقّق من ' + list + '.'; },
+      tooMany: 'سيُستخدم أول 15 رقمًا فقط.',
+      fromLink: 'عُبّئت الأرقام من رابط أرسله أحدهم. تأكّد أنها شعبك.',
+      submitLabel: 'اضغط Submit عني بعد إضافتها',
+      submitHelp: 'أزل العلامة للتجربة: يصير اسم الزر \u26a1 تجربة، ويملأ الملخص فقط، ولا يُسجَّل شيء حتى تضغط Submit بنفسك.',
+      s2: 'اسحب هذا الزر إلى شريط الإشارات المرجعية',
+      bm: '\u26a1 أضف موادي',
+      bmPractice: '\u26a1 تجربة',
+      bmEmpty: '\u26a1 اكتب الأرقام أولًا',
+      dragNotClick: 'اسحبه إلى شريط الإشارات المرجعية. الضغط عليه هنا لا يفعل شيئًا.',
+      drag1: 'اضغط على الزر الأزرق مع الاستمرار، ثم أفلته على شريط الإشارات المرجعية أعلى المتصفح.',
+      drag2: 'الشريط غير ظاهر؟ اضغط <span dir="ltr"><kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>B</kbd></span> (ماك: <span dir="ltr"><kbd>\u2318</kbd> + <kbd>Shift</kbd> + <kbd>B</kbd></span>).',
+      drag3: 'غيّرت أرقامك؟ احذف الإشارة القديمة واسحب زرًا جديدًا، فالأرقام محفوظة داخل الزر نفسه.',
+      noDrag: 'لا تستطيع السحب؟ الصق الكود بدلًا من ذلك',
+      con1: 'في صفحة التسجيل اضغط <kbd>F12</kbd> وافتح تبويب <b>Console</b>.',
+      con2: 'في المرة الأولى يطلب منك Chrome كتابة <kbd>allow pasting</kbd> ثم Enter. اكتبها.',
+      con3: 'الصق الكود واضغط Enter.',
+      copyCode: 'انسخ الكود',
+      copied: 'تم النسخ.',
+      copyFail: 'حدّد الكود في الأسفل وانسخه.',
+      s3: 'يوم التسجيل',
+      day1: 'سجّل الدخول قبل الموعد بدقائق.',
+      day2: 'افتح <b>Register for Classes</b> (تسجيل المقررات)، اختر الفصل، ثم تبويب <b>Enter CRNs</b>.',
+      day3: 'لحظة فتح التسجيل، اضغط <b>\u26a1 أضف موادي</b> مرة واحدة.',
+      day4: 'يظهر مربع صغير بكل رقم يُضاف. بعدها اقرأ عمود <b>Status</b> في الملخص: الشعب المغلقة والتعارضات تظهر هناك.',
+      practice: 'جرّبه قبل الموعد مع إزالة علامة Submit. يملأ الملخص فقط؛ اخرج من الصفحة دون الضغط على Submit ولن يتغيّر شيء.',
+      shareH: 'أرسله لأصدقائك',
+      shareP: 'شارك الصفحة لا الإشارة المرجعية: كل شخص يكتب أرقامه. تأخذ نفس الشعب مع صديقك؟ أرسل له رابطًا فيه أرقامك جاهزة.',
+      sharePage: 'انسخ رابط الصفحة',
+      shareList: 'انسخ رابطًا فيه أرقامي',
+      sharedPage: 'نُسخ الرابط. الصقه لأصدقائك.',
+      sharedList: 'نُسخ الرابط مع أرقامك.',
+      needCrns: 'اكتب الأرقام أولًا.',
+      safeH: 'هل هو آمن؟',
+      safe1: 'يعمل داخل متصفحك فقط، في الصفحة التي تضغطه فيها. لا يرسل شيئًا لأي جهة ولا يجمع أي بيانات.',
+      safe2: 'أرقامك محفوظة على هذا الجهاز فقط حتى لا تكتبها مرتين.',
+      safe3: 'الكود كله مفتوح للقراءة: {link}. خذ الزر من هذه الصفحة فقط، ولا تلصق أبدًا كود تسجيل يرسله لك شخص لا تعرفه.',
+      safe3Link: 'quick-add.js',
+      safe4: 'يضغط نفس الأزرار التي تضغطها أنت، مرة واحدة لكل ضغطة. راجع أنظمة جامعتك بشأن أدوات التسجيل قبل استخدامه.',
+      safe5: 'مصمم لصفحات تسجيل Banner 9 (التي فيها تبويب Enter CRNs)، على الكمبيوتر. الجوال غير مدعوم.',
+      foot: 'إضافة CRN السريعة \u00b7 مفتوح المصدر، رخصة MIT \u00b7 غير تابع لأي جامعة ولا لشركة Ellucian'
+    }
+  };
+
+  var $ = function (id) { return document.getElementById(id); };
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(STORE) || '{}') || {}; } catch (e) { saved = {}; }
+  var lang = saved.lang || (/^ar/i.test(navigator.language || '') ? 'ar' : 'en');
+  var t = TEXT[lang];
+
+  var crnsBox = $('crns');
+  var submitBox = $('submit');
+  var bm = $('bm');
+
+  var hash = new URLSearchParams(location.hash.replace(/^#/, ''));
+  if (hash.get('crns')) {
+    crnsBox.value = hash.get('crns').split(/[^\d]+/).filter(Boolean).join(' ');
+    $('fromLink').dataset.on = '1';
+    history.replaceState(null, '', location.pathname + location.search);
+  } else if (saved.crns) {
+    crnsBox.value = saved.crns.join(' ');
+  }
+
+  function parse() {
+    var all = (crnsBox.value.match(/\d+/g) || []).filter(function (c) { return c.length >= 3 && c.length <= 8; });
+    var unique = all.filter(function (c, i) { return all.indexOf(c) === i; });
+    return { list: unique.slice(0, MAX), tooMany: unique.length > MAX };
+  }
+
+  function save(list) {
+    try { localStorage.setItem(STORE, JSON.stringify({ crns: list, submit: submitBox.checked, lang: lang })); } catch (e) { /* private mode */ }
+  }
+
+  function codeFor(list) {
+    var args = JSON.stringify({ crns: list, submit: submitBox.checked, lang: lang });
+    return '(' + crnQuickAdd.toString() + ')(' + args + ');';
+  }
+
+  function update() {
+    var p = parse();
+    var list = p.list;
+    var chips = $('chips');
+    chips.textContent = '';
+    var head = document.createElement('span');
+    head.className = 'muted';
+    head.textContent = list.length ? t.found(list.length) : t.none;
+    chips.appendChild(head);
+    list.forEach(function (c) {
+      var s = document.createElement('span');
+      s.className = 'chip' + (c.length === 5 ? '' : ' odd');
+      s.textContent = c;
+      chips.appendChild(s);
+    });
+    var odd = list.filter(function (c) { return c.length !== 5; });
+    $('crnWarn').textContent = (odd.length ? t.odd(odd.join(', ')) + ' ' : '') + (p.tooMany ? t.tooMany : '');
+
+    if (list.length) {
+      var expr = '(' + crnQuickAdd.toString() + ')(' + JSON.stringify({ crns: list, submit: submitBox.checked, lang: lang }) + ')';
+      bm.href = 'javascript:void(' + encodeURIComponent(expr) + ')';
+      bm.textContent = submitBox.checked ? t.bm : t.bmPractice;
+      bm.removeAttribute('aria-disabled');
+      $('code').value = codeFor(list);
+    } else {
+      bm.removeAttribute('href');
+      bm.textContent = t.bmEmpty;
+      bm.setAttribute('aria-disabled', 'true');
+      $('code').value = '';
+    }
+    save(list);
+  }
+
+  function paint() {
+    t = TEXT[lang];
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    document.title = t.brand;
+    Array.prototype.forEach.call(document.querySelectorAll('[data-t]'), function (el) {
+      el.innerHTML = t[el.getAttribute('data-t')];
+    });
+    $('lang').textContent = t.other;
+    $('fromLink').textContent = $('fromLink').dataset.on ? t.fromLink : '';
+    var safe3 = $('safe3');
+    var parts = t.safe3.split('{link}');
+    safe3.textContent = parts[0];
+    var a = document.createElement('a');
+    a.href = sourceUrl();
+    a.textContent = t.safe3Link;
+    a.target = '_blank';
+    a.rel = 'noopener';
+    safe3.appendChild(a);
+    safe3.appendChild(document.createTextNode(parts[1]));
+    $('dragHint').textContent = '';
+    $('shareToast').textContent = '';
+    update();
+  }
+
+  function sourceUrl() {
+    var m = location.hostname.match(/^([^.]+)\.github\.io$/i);
+    var repo = location.pathname.split('/').filter(Boolean)[0];
+    if (m && repo) { return 'https://github.com/' + m[1] + '/' + repo + '/blob/main/quick-add.js'; }
+    return 'quick-add.js';
+  }
+
+  function pageUrl() { return location.origin === 'null' ? location.href.split('#')[0] : location.origin + location.pathname; }
+
+  function copy(textValue, done, fail) {
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(textValue).then(done, function () { fallbackCopy(textValue) ? done() : fail(); });
+    } else {
+      fallbackCopy(textValue) ? done() : fail();
+    }
+  }
+  function fallbackCopy(textValue) {
+    var ta = document.createElement('textarea');
+    ta.value = textValue;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    ta.remove();
+    return ok;
+  }
+
+  crnsBox.addEventListener('input', update);
+  submitBox.addEventListener('change', update);
+  $('lang').addEventListener('click', function () { lang = lang === 'ar' ? 'en' : 'ar'; paint(); });
+  bm.addEventListener('click', function (e) {
+    e.preventDefault();
+    $('dragHint').textContent = bm.getAttribute('aria-disabled') ? t.needCrns : t.dragNotClick;
+  });
+  $('copyCode').addEventListener('click', function () {
+    var code = $('code').value;
+    if (!code) { $('code').value = ''; $('dragHint').textContent = t.needCrns; return; }
+    copy(code, function () { $('copyCode').textContent = t.copied; setTimeout(function () { $('copyCode').textContent = t.copyCode; }, 1800); },
+      function () { $('code').select(); $('copyCode').textContent = t.copyFail; });
+  });
+  $('sharePage').addEventListener('click', function () {
+    copy(pageUrl(), function () { $('shareToast').textContent = t.sharedPage; }, function () { $('shareToast').textContent = pageUrl(); });
+  });
+  $('shareList').addEventListener('click', function () {
+    var list = parse().list;
+    if (!list.length) { $('shareToast').textContent = t.needCrns; return; }
+    var url = pageUrl() + '#crns=' + list.join(',');
+    copy(url, function () { $('shareToast').textContent = t.sharedList; }, function () { $('shareToast').textContent = url; });
+  });
+
+  paint();
+})();
+</script>
+</body>
+</html>
