@@ -49,12 +49,12 @@ If the registration page isn't open to you yet, skip this step.
 
 4. When it says *Submit pressed*, the page shows **Saved successfully** at the top. Read the **Status** column in the summary: every course should say **Registered**. A closed section or a time clash shows there: pick another section and add it by hand.
 
-Here is a real registration page after one click, in Arabic (the student's courses are hidden):
+Here is a real registration page after one click, in Arabic (the student's details are hidden):
 
-<img src="docs/real-page-ar.png" width="800" alt="A real registration page after one click: the Enter CRNs tab, the Submit button, the Saved successfully message, and every course Registered">
+<img src="docs/real-page-ar.png" width="800" alt="A real registration page after one click: the Enter CRNs tab, the Add my CRNs bookmark, the Saved successfully message, and every course Registered">
 
-1. The **Enter CRNs** tab (أدخل الأرقام المرجعية للمقررات). Be on it when you click the bookmark.
-2. **Submit** (تنفيذ). The bookmark presses it for you.
+1. The **Enter CRNs** tab (أدخل الأرقام المرجعية للمقررات). Open it first.
+2. Your **Add my CRNs** bookmark (أضف موادي in Arabic). Click it once: it adds every CRN and presses Submit (تنفيذ) by itself.
 3. **Saved successfully** (تم الحفظ بنجاح).
 4. The **Status** column (الحالة): every course says **Registered** (مسجل).
 
@@ -158,12 +158,12 @@ https://reaperfahad.github.io/crn-quick-add/
 
 4. عندما يظهر *تم الضغط على «تنفيذ»*، تظهر في أعلى الصفحة رسالة **تم الحفظ بنجاح**. اقرأ عمود **الحالة** في الملخص: كل مادة يجب أن تكون **مسجل**. الشعبة المغلقة أو تعارض الوقت يظهر هناك: اختر شعبة أخرى وأضفها بنفسك.
 
-هكذا تبدو صفحة التسجيل الحقيقية بعد ضغطة واحدة (مواد الطالب مخفية):
+هكذا تبدو صفحة التسجيل الحقيقية بعد ضغطة واحدة (بيانات الطالب مخفية):
 
-<img src="docs/real-page-ar.png" width="800" alt="صفحة تسجيل حقيقية بعد ضغطة واحدة: تبويب أدخل الأرقام المرجعية، زر تنفيذ، رسالة تم الحفظ بنجاح، وكل مادة مسجل">
+<img src="docs/real-page-ar.png" width="800" alt="صفحة تسجيل حقيقية بعد ضغطة واحدة: تبويب أدخل الأرقام المرجعية، إشارة أضف موادي، رسالة تم الحفظ بنجاح، وكل مادة مسجل">
 
-1. تبويب **أدخل الأرقام المرجعية للمقررات**: كن فيه عندما تضغط الإشارة.
-2. زر **تنفيذ**: الإشارة تضغطه عنك.
+1. تبويب **أدخل الأرقام المرجعية للمقررات**: افتحه أولًا.
+2. إشارة **أضف موادي** في شريط الإشارات: اضغطها مرة واحدة، فتضيف كل الأرقام وتضغط «تنفيذ» وحدها.
 3. رسالة **تم الحفظ بنجاح**.
 4. عمود **الحالة**: كل مادة **مسجل**.
 
